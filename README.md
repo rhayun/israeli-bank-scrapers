@@ -31,6 +31,7 @@ Currently only the following banks are supported:
 - Beyhad Bishvilha - [ביחד בשבילך](https://www.hist.org.il/) (thanks [@esakal](https://github.com/esakal))
 - OneZero (Experimental) (thanks [@orzarchi](https://github.com/orzarchi))
 - Behatsdaa - [בהצדעה](behatsdaa.org.il) (thanks [@daniel-hauser](https://github.com/daniel-hauser))
+- Postal Bank - [דואר פיננסים](https://www.postalfinance.co.il/) (thanks [@rhayun](https://github.com/rhayun))
 
 # Prerequisites
 To use this you will need to have [Node.js](https://nodejs.org) >= 22.22.2 installed.
@@ -396,6 +397,16 @@ const credentials = {
 };
 ```
 This scraper supports fetching transaction from up to six months.
+
+## Postal Bank
+This scraper expects the following credentials object:
+```node
+const credentials = {
+  username: <user name>,
+  password: <user password>
+};
+```
+This scraper supports fetching transaction from up to one year. It reads the account movements only.
 
 ## Beyhad Bishvilha
 This scraper expects the following credentials object::
