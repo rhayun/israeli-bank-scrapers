@@ -226,7 +226,15 @@ class PostalScraper extends BaseScraperWithBrowser<ScraperSpecificCredentials> {
       if (result.Error !== 0) {
         throw new Error(`postal: SearchMovement failed with error code ${result.Error}`);
       }
-      movements.push(...(result.Movements || []));
+      // dates go out as UTC instants, so the server may include the day before `from`;
+      // keep each chunk to its own days so adjacent chunks never return the same movement
+      const chunkMovements = (result.Movements || []).filter(movement =>
+        moment(movement.ActionDate).isBetween(from, until, 'day', '[]'),
+      );
+      debug(
+        `got ${chunkMovements.length} movements (${(result.Movements?.length ?? 0) - chunkMovements.length} outside range)`,
+      );
+      movements.push(...chunkMovements);
     }
     debug(`fetched ${movements.length} movements`);
 
